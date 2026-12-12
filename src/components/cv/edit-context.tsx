@@ -47,7 +47,7 @@ export function renderInline(text: string): ReactNode {
       );
     }
     if ((m = /^\*\*([^*]+)\*\*$/.exec(part))) {
-      return <strong key={i}>{m[1]}</strong>;
+      return <strong key={i} className='whitespace-nowrap'>{m[1]}</strong>;
     }
     if ((m = /^\*([^*]+)\*$/.exec(part))) {
       return <em key={i}>{m[1]}</em>;

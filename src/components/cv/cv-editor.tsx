@@ -1,59 +1,28 @@
 "use client";
 
 // Private CV lab (mounted only at /cv/edit, which is dev-only). Content loads
-// from cv.ts (the source of truth) so editing the file directly shows up here
-// on hot reload. In-page edits live in React state and are persisted only by
-// "Save to cv.ts"; localStorage holds editor PREFERENCES (column widths,
-// sidebar style) — never the content, which used to shadow source edits.
+// from cv.ts and the dials from cv-config.ts (the sources of truth). In-page
+// edits live in React state and are persisted only by Save, to those two files.
+// Nothing goes to localStorage: a stale copy would shadow the published values,
+// and Save would write it over them.
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CV, type CVData } from "@/data/cv";
+import { PUBLISHED_CONFIG } from "@/data/cv-config";
 import { cn } from "@/lib/utils";
-import CVDocument, {
-  DEFAULT_CONFIG,
-  type CVDocConfig,
-} from "./cv-document";
+import CVDocument, { type CVDocConfig } from "./cv-document";
 import { serializeEditable, setByPath } from "./edit-context";
-
-const DATA_KEY = "cv-edit-data";
-const CONFIG_KEY = "cv-edit-config";
 
 export default function CVEditor() {
   const [data, setData] = useState<CVData>(CV);
-  const [config, setConfig] = useState<CVDocConfig>(DEFAULT_CONFIG);
+  const [config, setConfig] = useState<CVDocConfig>(PUBLISHED_CONFIG);
   const [editable, setEditable] = useState(true);
-  const [hydrated, setHydrated] = useState(false);
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">(
     "idle",
   );
 
-  // Content always comes from cv.ts (the source of truth) — so editing cv.ts
-  // directly is reflected here on hot reload. In-page edits live in React state
-  // and are persisted by "Save to cv.ts" (not localStorage, which used to
-  // shadow source edits). Only editor PREFERENCES (column widths, sidebar
-  // style) persist to localStorage. We also clear any legacy data buffer.
-  useEffect(() => {
-    try {
-      localStorage.removeItem(DATA_KEY);
-      const c = localStorage.getItem(CONFIG_KEY);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (c) setConfig({ ...DEFAULT_CONFIG, ...JSON.parse(c) });
-    } catch {
-      /* ignore */
-    }
-    setHydrated(true);
-  }, []);
-
   const patchConfig = (patch: Partial<CVDocConfig>) => {
-    setConfig((c) => {
-      const next = { ...c, ...patch };
-      try {
-        localStorage.setItem(CONFIG_KEY, JSON.stringify(next));
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
+    setConfig((c) => ({ ...c, ...patch }));
   };
 
   const onEdit = (path: string, value: string) => {
@@ -61,13 +30,8 @@ export default function CVEditor() {
   };
 
   const reset = () => {
-    try {
-      localStorage.removeItem(CONFIG_KEY);
-    } catch {
-      /* ignore */
-    }
     setData(CV);
-    setConfig(DEFAULT_CONFIG);
+    setConfig(PUBLISHED_CONFIG);
   };
 
   // Write the current edits straight into src/data/cv.ts (dev-only endpoint).
@@ -76,21 +40,15 @@ export default function CVEditor() {
   const saveToSource = async () => {
     setSaveState("saving");
     try {
-      // Persist only known config keys, dropping any legacy localStorage
-      // leftovers (e.g. a pre-colSplit colLeft/colRight) that would otherwise
-      // land in cv-config.ts and fail the type-check.
-      const cfg = Object.fromEntries(
-        Object.keys(DEFAULT_CONFIG).map((k) => [
-          k,
-          (config as Record<string, unknown>)[k],
-        ]),
-      );
       const res = await fetch("/api/cv-save", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        // Persist both content and the current design dials, so the public
-        // /cv page reflects exactly what's previewed here.
-        body: JSON.stringify({ data, config: cfg }),
+        // Send only what changed: saving content regenerates the cv.ts block as
+        // JSON, which a dial tweak shouldn't trigger.
+        body: JSON.stringify({
+          data: data === CV ? undefined : data,
+          config: config === PUBLISHED_CONFIG ? undefined : config,
+        }),
       });
       setSaveState(res.ok ? "saved" : "error");
     } catch {
@@ -98,12 +56,6 @@ export default function CVEditor() {
     }
     setTimeout(() => setSaveState("idle"), 2000);
   };
-
-  // Avoid rendering editable content until hydrated, so server and first client
-  // paint match.
-  if (!hydrated) {
-    return <div className="min-h-screen" />;
-  }
 
   return (
     <div className="min-h-screen">
@@ -126,7 +78,7 @@ export default function CVEditor() {
             label="Name"
             value={config.headerScale}
             min={0.8}
-            max={1.35}
+            max={1.8}
             step={0.01}
             onChange={(v) => patchConfig({ headerScale: v })}
           />
@@ -153,6 +105,22 @@ export default function CVEditor() {
             max={1.4}
             step={0.01}
             onChange={(v) => patchConfig({ lineScale: v })}
+          />
+          <Slider
+            label="Titles"
+            value={config.headScale}
+            min={0.85}
+            max={1.2}
+            step={0.01}
+            onChange={(v) => patchConfig({ headScale: v })}
+          />
+          <Slider
+            label="Sidebar text"
+            value={config.sidebarTextScale}
+            min={0.85}
+            max={1.2}
+            step={0.01}
+            onChange={(v) => patchConfig({ sidebarTextScale: v })}
           />
 
           <div className="flex items-center gap-1.5">
@@ -205,7 +173,7 @@ export default function CVEditor() {
             <p className="w-full text-[11px] text-neutral-500">
               Content loads from cv.ts. Click any text to edit it; select text
               and use Format (B / I / Link) to style or link it. Edits preview
-              live — hit “Save to cv.ts” to persist (otherwise they’re dropped
+              live — hit “Save” to persist (otherwise they’re dropped
               on refresh).
             </p>
           ) : null}

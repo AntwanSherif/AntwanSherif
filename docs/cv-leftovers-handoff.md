@@ -57,17 +57,11 @@ header):
   page 1). ⚠️ **Tied to the current pagination**: if the break moves, update the index.
 
 **Full-height sidebar (print)**
-- A **print-only `position: fixed` `.cv-colbg`** paints `white | hairline | tint`
-  edge-to-edge and **repeats on every page**, so the sidebar reads full-height
-  even past where its cards stop, and the tint starts right under the running bar
-  (the opaque bar covers the top). `.cv-sheet` goes `background: transparent` in
-  print so it shows through; `.cv-doc` sits above it via `z-index`.
-- `.cv-aside` uses `border-left: transparent` + `background-clip: padding-box` in
-  print so the **single fixed hairline** is the divider everywhere (its own bg
-  would otherwise hide it). `--cv-split` CSS var carries `colSplit` to the gradient.
-- ✅ Verified the fixed colbg renders in **puppeteer / real Chrome** (the committed
-  `cv.pdf`), not just gstack — so the `position: fixed` caveat below does **not**
-  bite the real export. Re-verify here if you touch it.
+- A **gradient on `<html>`** paints `white | tint` edge-to-edge on every page, so
+  the sidebar reads full-height even past where its cards stop. `.cv-sheet` goes
+  `background: transparent` in print so it shows through. There is no divider line.
+- `CVDocument` publishes `colSplit` as `--cv-split` on `:root` for the gradient.
+  `pnpm cv:pdf` fails if the tint and the sidebar's real edge drift apart.
 
 **Type & colour**
 - Section titles → muted `#94a3b8` kickers (were brand-blue, which fought the
@@ -245,13 +239,12 @@ button tappable, no horizontal overflow. Print output **must stay identical**
 
 ## Gotchas worth knowing
 
-- **Editor staleness:** `/cv/edit` loads design from `localStorage` (`cv-edit-config`)
-  merged over `DEFAULT_CONFIG`; old keys can mask new code defaults. Hard-refresh
-  + **Reset** clears it. Content always loads fresh from `cv.ts`.
+- **Editor state:** `/cv/edit` opens on, and **Reset** returns to, the published
+  `cv.ts` + `cv-config.ts`. Unsaved edits and dials are lost on refresh.
 - **Repo hook blocks `Write` on existing files** → use `Edit`, or `rm` then `Write`.
-- **Two-step save:** `/cv/edit` "Save" POSTs `{data, config}` → writes `cv.ts`
+- **Two-step save:** `/cv/edit` "Save" POSTs whichever of `{data, config}` changed → writes `cv.ts`
   (content) and `cv-config.ts` (`PUBLISHED_CONFIG`), so the public page reflects
-  the lab. Legacy config keys are stripped on save.
+  the lab.
 - **Analytics:** `cv_view{source}` (navbar click, `content_type: nav`),
   `cv_download` + `cv_print` (both `content_type: cv`) are wired. Read
   `src/components/analytics/AGENTS.md` before touching tracking; events get the

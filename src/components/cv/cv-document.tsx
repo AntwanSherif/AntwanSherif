@@ -53,23 +53,16 @@ export type CVDocConfig = {
   headerPad: number;
   textScale: number;
   lineScale: number;
-};
-
-export const DEFAULT_CONFIG: CVDocConfig = {
-  techStyle: 1,
-  linkStyle: 1,
-  emblem: 'none',
-  sidebarStyle: 'flow',
-  colSplit: 0.617,
-  headerScale: 1,
-  headerPad: 1,
-  textScale: 1,
-  lineScale: 1
+  // Section titles share one size across both columns; the sidebar's body text
+  // scales on its own so the main column can grow without overflowing it.
+  // Side Projects paragraphs follow textScale, not sidebarTextScale.
+  headScale: number;
+  sidebarTextScale: number;
 };
 
 export type CVDocumentProps = {
   data: CVData;
-  config?: CVDocConfig;
+  config: CVDocConfig;
   editable?: boolean;
   onEdit?: (path: string, value: string) => void;
   // Which rendering of this CV: the live /cv page ('web') or the Puppeteer-printed
@@ -104,7 +97,7 @@ function iconFor(label: string, size = 13) {
 
 export default function CVDocument({
   data,
-  config = DEFAULT_CONFIG,
+  config,
   editable = false,
   onEdit = () => {},
   surface = 'web',
@@ -128,17 +121,12 @@ export default function CVDocument({
           // Defaults so header text (outside the grid) ignores the body dials;
           // the grid below overrides these with the live config values.
           ['--cv-text' as string]: 1,
-          ['--cv-line' as string]: 1,
-          // Column split, exposed so the print-only full-page column background
-          // (.cv-colbg) can paint its white/sidebar boundary at the same x.
-          ['--cv-split' as string]: config.colSplit
+          ['--cv-line' as string]: 1
         }}
       >
-        {/* Print-only, full-page column background: a fixed element repeats on
-            every printed page and paints white (main) | hairline | tint
-            (sidebar) edge-to-edge, so the sidebar reads as a full-height panel
-            even where its cards stop. Hidden on screen. */}
-        <div className='cv-colbg' aria-hidden />
+        {/* The print canvas is painted on <html> (cv.css), which can't read a
+            variable set on this element, so the split is published on :root. */}
+        <style>{`@media print { :root { --cv-split: ${config.colSplit}; } }`}</style>
         {/* Print-table wrapper: the thead repeats on every printed page (the
             reliable way to get a running header), so the slim identifier bar
             shows from page 2. On page 1 the full header (pulled up over the
@@ -166,6 +154,8 @@ export default function CVDocument({
                   style={{
                     gridTemplateColumns: `${config.colSplit}fr ${1 - config.colSplit}fr`,
                     ['--cv-text' as string]: config.textScale,
+                    ['--cv-project-text' as string]: config.textScale,
+                    ['--cv-head' as string]: config.headScale,
                     ['--cv-line' as string]: config.lineScale
                   }}
                 >
@@ -279,7 +269,11 @@ export default function CVDocument({
                   {/* ---- sidebar column ---- */}
                   <aside
                     className={cn('cv-aside py-8 print:py-5', isCard ? 'px-4' : 'px-7')}
-                    style={{ borderLeft: '1px solid #eef1f6', background: '#fbfcfe' }}
+                    style={{
+                      borderLeft: '1px solid #eef1f6',
+                      background: '#fbfcfe',
+                      ['--cv-text' as string]: config.sidebarTextScale
+                    }}
                   >
                     <Stagger
                       className={isCard ? 'space-y-5 print:space-y-5' : 'space-y-6 print:space-y-4'}
@@ -327,7 +321,7 @@ export default function CVDocument({
                               <Ed
                                 as='p'
                                 path={`projects.${pi}.description`}
-                                className='mt-0.5 text-[calc(11px*var(--cv-text))] leading-[calc(1.375*var(--cv-line))]'
+                                className='mt-0.5 text-[calc(11px*var(--cv-project-text))] leading-[calc(1.375*var(--cv-line))]'
                                 style={{ color: INK }}
                               >
                                 {p.description}
@@ -370,12 +364,12 @@ export default function CVDocument({
 
                       <FadeItem className={cn('cv-side', cardCls)}>
                         <Heading path='labels.leadership'>{data.labels.leadership}</Heading>
-                        <EntryList entries={data.leadership} basePath='leadership' />
+                        <EntryList entries={data.leadership} basePath='leadership' separator=': ' />
                       </FadeItem>
 
                       <FadeItem className={cn('cv-side', cardCls)}>
                         <Heading path='labels.training'>{data.labels.training}</Heading>
-                        <EntryList entries={data.training} basePath='training' />
+                        <EntryList entries={data.training} basePath='training' separator=' by ' />
                       </FadeItem>
 
                       <FadeItem className={cn('cv-side', cardCls)}>
@@ -386,7 +380,7 @@ export default function CVDocument({
                               <Ed path={`languages.${li}.language`} className='font-semibold' style={{ color: INK }}>
                                 {l.language}
                               </Ed>
-                              {' — '}
+                              {': '}
                               <Ed path={`languages.${li}.level`}>{l.level}</Ed>
                             </li>
                           ))}
@@ -728,7 +722,7 @@ function ProjectTech({ tech, style, projectIndex }: { tech: string[]; style: Tec
 function Heading({ path, children }: { path: string; children: ReactNode }) {
   return (
     <h2
-      className='cv-h mb-3 print:mb-2.5 text-[calc(15px*var(--cv-text))] font-extrabold uppercase tracking-[0.04em]'
+      className='cv-h mb-3 print:mb-2.5 text-[calc(15px*var(--cv-head))] font-extrabold uppercase tracking-[0.04em]'
       style={{ color: '#0f172a' }}
     >
       <Ed path={path}>{children}</Ed>
@@ -747,7 +741,15 @@ function Pill({ children }: { children: ReactNode }) {
   );
 }
 
-function EntryList({ entries, basePath }: { entries: CVEntry[]; basePath: string }) {
+function EntryList({
+  entries,
+  basePath,
+  separator = ' · '
+}: {
+  entries: CVEntry[];
+  basePath: string;
+  separator?: string;
+}) {
   return (
     <ul
       className='space-y-1.5 print:space-y-1 text-[calc(11.5px*var(--cv-text))] leading-[calc(1.375*var(--cv-line))]'
@@ -760,7 +762,7 @@ function EntryList({ entries, basePath }: { entries: CVEntry[]; basePath: string
           </Ed>
           {e.detail ? (
             <>
-              {' — '}
+              {separator}
               <Ed path={`${basePath}.${i}.detail`}>{e.detail}</Ed>
             </>
           ) : null}

@@ -103,13 +103,13 @@ export type CVData = {
 };
 
 // === CV-DATA-START (the block below is regenerated when you click
-// "Save to cv.ts" in /cv/edit — keep these sentinel comments intact) ===
+// "Save" in /cv/edit — keep these sentinel comments intact) ===
 export const CV: CVData = {
   name: 'Antwan Sherif Labib',
   title: 'Senior Software Engineer · AI & Product',
   location: 'Berlin, Germany',
   email: 'antwansherif@gmail.com',
-  phone: '(+49) 015207282272',
+  phone: '+49 1520 7282272',
   links: [
     {
       label: 'Portfolio',
@@ -141,8 +141,8 @@ export const CV: CVData = {
     education: 'Education'
   },
   summary: [
-    'Senior software engineer with 10+ years building revenue-critical, customer-facing products across consumer, fintech, and SaaS platforms. Delivered measurable business outcomes including **+18% AOV** growth at Flink, ~**€1M/year** infrastructure savings at Trade Republic, and a self-service app used by over **2 million** Vodafone customers.',
-    'Combines deep expertise in React with product thinking to build AI-native products and developer tooling, applying multimodal AI, evaluation pipelines, MCP-servers, and cost-aware inference to create reliable developer and user experiences.'
+    'Senior software engineer with 10+ years building revenue-critical, customer-facing products across consumer, fintech, and SaaS platforms. Highlights: **+18% AOV** growth at Flink, ~**€1M/year** in infrastructure savings at Trade Republic, and a Vodafone self-service app used by over **2 million** customers.',
+    'Combines frontend expertise with product thinking to build AI-native products and developer tooling. Works with multimodal AI and evaluation pipelines, and uses deterministic tools to cut unnecessary model inference.'
   ],
   experience: [
     {
@@ -153,17 +153,17 @@ export const CV: CVData = {
       context: "Europe's largest savings & investing platform · 11M+ customers",
       groups: [
         {
-          heading: 'Platform SDKs — Vendor Abstraction & Cost Reduction',
+          heading: 'Platform SDKs · Vendor Abstraction & Cost Reduction',
           bullets: [
             'Designed and built a GDPR-compliant *Analytics SDK* replacing an unsustainable ~**€1M/year** external vendor contract; conducted a full deprecation impact analysis across all web projects confirming no breaking usages and unblocking the migration.',
-            'Designed and shipped a vendor-agnostic *Observability SDK* setting the web org standard — with PII scrubbing and Core Web Vitals monitoring.'
+            "Designed and shipped a vendor-agnostic GDPR-compliant *Observability SDK* that set the web org's best practices."
           ]
         },
         {
           heading: 'AI Tooling & Developer Experience',
           bullets: [
-            'Packaged the Dependabot vulnerability remediation workflow into a reusable Claude slash command — adopted across all web teams, turning a multi-step manual process into a **< 3-minute** fix.',
-            'Built MCP servers for both *Observability* & *Analytics* SDKs so engineers could integrate without reading docs — collapsing a doc-heavy setup into **same-day** adoption.'
+            'Packaged the Dependabot vulnerability remediation workflow into a reusable Claude slash command, adopted by all web teams. A multi-step manual process became a **< 3-minute** fix.',
+            'Built MCP servers for the *Observability* & *Analytics* SDKs, cutting the team\'s adoption to **under one day**.'
           ]
         }
       ]
@@ -179,18 +179,18 @@ export const CV: CVData = {
           heading: 'Growth & Revenue',
           bullets: [
             'Led frontend architecture and rollout of key monetization initiatives, including Range Promotions (**+18% AOV**, **+12% add-to-cart**), Max Discount Quantity (**+5% AOV**), and Next Day Delivery (**+9% AOV**).',
-            'Owned deals, auth, cart & checkout flows (**25K+ DAU**) — shipping revenue-critical features with zero production regressions.'
+            'Owned deals, auth, cart & checkout flows (**25K+ DAU**) and shipped revenue-critical features with zero production regressions.'
           ]
         },
         {
           heading: 'Business & Operational Enablement',
           bullets: [
-            'Scaled the Consumer-side Backoffice, enabling pricing & promotions experimentation, cutting configuration time **~2 days → ~2 hours,** and in-housing key features from 3rd-party services.'
+            'Scaled the consumer-side Backoffice for pricing & promotions experiments, cutting configuration time from **~2 days to ~2 hours**, and in-housing key features off 3rd-party services.'
           ]
         },
         {
           heading: 'Mentorship & Culture',
-          bullets: ['Grew 2 engineers to independent feature ownership, deepening their debugging skills.']
+          bullets: ['Mentored 2 engineers through structured growth plans; both went on to own features end to end.']
         }
       ]
     },
@@ -204,14 +204,14 @@ export const CV: CVData = {
         {
           heading: 'Performance & Optimization',
           bullets: [
-            'Led cross-functional root-cause analysis and implemented progressive loading — reducing initial page load (FCP) **5s → 400ms**.'
+            'Led a cross-functional root-cause analysis and shipped progressive loading, which cut initial page load (FCP) from **5s to 400ms**.'
           ]
         },
         {
           heading: 'Modernization & Architecture',
           bullets: [
-            'Migrated legacy Elm micro-frontends to React/TypeScript — having learned Elm in 5 days to build the take-home that landed the role.',
-            'Introduced automated E2E coverage, improving release confidence and reducing regressions.'
+            'Migrated legacy Elm micro-frontends to React/TypeScript. Learned Elm in 5 days for the take-home that landed the role.',
+            'Introduced automated E2E tests, improving release confidence and reducing regressions.'
           ]
         }
       ]
@@ -226,21 +226,21 @@ export const CV: CVData = {
         {
           heading: 'Product & Engineering',
           bullets: [
-            "Built Vodafone Turkey's *Product Selector* — a consumer self-service app used by **2M+ customers** across all Vodafone Turkey retail stores.",
-            'Modernized the legacy Vodafone DE sales-agent app to React/TypeScript, improving maintainability and enabling faster development lifecycle.',
+            "Built Vodafone Turkey's *Product Selector*, a consumer self-service app used by **2M+ customers** across all Vodafone Turkey retail stores.",
+            'Migrated the legacy Vodafone DE sales-agent app to React/TypeScript.',
             "Rebuilt Vodafone's global device-management app in React Native."
           ]
         },
         {
           heading: 'Mentorship & Enablement',
           bullets: [
-            'Mentored 4 engineers and ran a full-day React workshop for 18 engineers plus an Automated Testing knowledge-share — curriculum built from scratch.'
+            'Mentored 4 engineers and led a full-day React workshop for 18 engineers, plus an Automated Testing knowledge-share.'
           ]
         },
         {
           heading: 'Hiring & Team Building',
           bullets: [
-            'Led frontend engineering hiring end-to-end — screened and interviewed 100+ candidates across headhunting, take-home exercise design and scoring.'
+            'Led frontend hiring end to end: headhunting, take-home design and scoring, and interviews with 100+ candidates.'
           ]
         }
       ]
@@ -254,7 +254,7 @@ export const CV: CVData = {
       groups: [
         {
           bullets: [
-            'Built a zero-code workflow automation platform — an early take on what tools like n8n later popularized.'
+            'Built a zero-code workflow automation platform, an early version of what n8n later popularized.'
           ]
         }
       ]
@@ -262,16 +262,16 @@ export const CV: CVData = {
   ],
   skills: [
     {
-      category: 'Frontend',
-      items: ['React', 'Next.js', 'Vue.js', 'Nuxt', 'TypeScript', 'React Native', 'Design Systems', 'TanStack Query']
+      category: 'AI Engineering',
+      items: ['AI SDK', 'LLM Evals', 'LLM observability', 'MCP servers', 'Multimodal AI', 'Claude Code/Cursor']
     },
     {
-      category: 'AI Engineering',
-      items: ['AI SDK', 'AI Gateway', 'LLM Evals', 'MCP servers', 'Multimodal AI', 'Claude/Cursor']
+      category: 'Frontend',
+      items: ['React', 'Next.js', 'TanStack Start', 'Vue.js', 'Nuxt', 'TypeScript', 'React Native (Expo)', 'Tailwind', 'Design Systems', 'TanStack Query']
     },
     {
       category: 'Product & Experimentation',
-      items: ['Product analytics', 'Feature flagging', 'A/B testing']
+      items: ['PostHog', 'Product analytics', 'Feature flagging', 'A/B testing', 'SEO']
     },
     {
       category: 'Automated Testing',
@@ -279,11 +279,11 @@ export const CV: CVData = {
     },
     {
       category: 'Architecture & Infrastructure',
-      items: ['Micro-frontends', 'Monorepos', 'CI/CD', 'npm packaging', 'Sentry/Datadog', 'Performance optimizations']
+      items: ['Micro-frontends', 'Monorepos', 'CI/CD', 'Cloudflare Workers', 'Observability', 'Performance optimization']
     },
     {
       category: 'Backend & APIs',
-      items: ['Node.js', 'Bun', 'Hono', 'REST', 'GraphQL']
+      items: ['Node.js', 'Bun', 'PostgreSQL', 'MongoDB', 'Drizzle', 'Prisma', 'REST', 'GraphQL']
     }
   ],
   projects: [
@@ -291,20 +291,20 @@ export const CV: CVData = {
       name: 'EncoreShot',
       role: 'Solo Founder',
       // Base UTM (source only); CVDocument stamps utm_medium=web|pdf per surface. See analytics utm-links.
-      // (The /cv/edit "Save to cv.ts" button JSON-serializes CV, so a save would inline this to a string.)
+      // (The /cv/edit "Save" button JSON-serializes CV when its content changed, which inlines this to a string.)
       href: encoreshotUrl({ source: 'cv' }),
-      tag: 'in development',
+      tag: 'Closed Beta',
       tagTone: 'violet',
       description:
-        'AI-native SaaS that automatically curates the best concert photos & videos. Built a multimodal vision pipeline combining cloud and on-device inference, reducing inference cost by 40–60%. Developed evaluation framework for side-by-side prompts and model iterations to continuously improve quality.',
-      tech: ['AI SDK', 'AI Gateway', 'Bun', 'React', 'FFmpeg']
+        'AI concert companion that picks the best photos & clips you shot and names the song. Built a multimodal vision pipeline that runs deterministic tools before any model call to cut inference costs, plus an eval framework comparing prompts and models.',
+      tech: ['AI SDK', 'TanStack Start', 'Expo', 'Bun', 'PostHog']
     },
     {
       name: 'HAKTIV',
       role: 'Freelancer',
       href: 'https://haktiv.com',
       description:
-        'Client-delivered the first bug bounty and crowdsourced pentesting platform in MENA. Later pivoted to AI-powered GRC compliance, backed by Microsoft, Misk, and Plug and Play.',
+        'Client-delivered the first bug bounty and crowdsourced pentesting platform in MENA. Now an AI GRC compliance company backed by Microsoft, Misk, and Plug and Play.',
       tech: ['Next.js', 'React', 'TypeScript', 'TanStack Query']
     },
     {
@@ -313,7 +313,7 @@ export const CV: CVData = {
       tag: 'Acquired 2024',
       tagTone: 'success',
       description:
-        'Client-delivered a B2B construction materials marketplace — 65K downloads, 1,300+ suppliers; a [seven-figure SAR exit](https://www.wamda.com/2024/10/ayen-acquires-elmawkaa-seven-figure-deal).',
+        'Client-delivered a B2B construction materials marketplace: 65K downloads, 1,300+ suppliers and a [seven-figure SAR exit](https://www.wamda.com/2024/10/ayen-acquires-elmawkaa-seven-figure-deal).',
       tech: ['React', 'Firebase', 'Redux']
     }
   ],
@@ -328,6 +328,10 @@ export const CV: CVData = {
     }
   ],
   leadership: [
+    {
+      title: 'Engineering Mentor',
+      detail: '6 engineers across Flink & Vodafone'
+    },
     {
       title: 'Instructor at #CodeLikeAGirl',
       detail: 'Programming for female students aged 14–18'
@@ -371,7 +375,7 @@ export const CV: CVData = {
   ],
   education: [
     {
-      title: 'Full-Stack Web Development — Information Technology Institute (ITI)',
+      title: 'Full-Stack Web Development, Information Technology Institute (ITI)',
       detail: 'Post-grad 9-month Program · 2015–2016'
     },
     {

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 // Public CV page: the chosen design, pinned. Tune the look in the private
-// /cv/edit lab and hit "Save to cv.ts" — that writes both the content (cv.ts)
+// /cv/edit lab and hit "Save" — that writes both the content (cv.ts)
 // and the design (cv-config.ts → PUBLISHED_CONFIG), so this page reflects it.
 
 // `?surface=pdf` (used only by the Puppeteer PDF export) stamps utm_medium=pdf on the

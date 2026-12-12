@@ -80,11 +80,6 @@
   box-shadow: 0 0 0 2px #fff;
 }
 
-/* Print-only full-page column background (see the @media print rule). */
-.cv-colbg {
-  display: none;
-}
-
 @media print {
   @page {
     size: A4;
@@ -129,22 +124,20 @@
     margin-top: -14mm; /* bar (9mm) + gap (5mm) */
   }
 
-  /* Column split painted as the page canvas: white (main) | 1.5px hairline |
-     tinted (sidebar). Painting on html fills every printed page edge-to-edge
-     including the empty space below content — no position:fixed needed, so no
-     PDF form XObject that mobile viewers misrender. Values are hardcoded to
-     PUBLISHED_CONFIG.colSplit (0.617); update here if the split changes. */
+  /* Column split painted as the page canvas: white (main) | tint (sidebar),
+     filling every printed page edge-to-edge, including the space below the
+     last card. Painted on html, not position:fixed, so mobile PDF viewers
+     don't misrender it. The boundary comes from --cv-split (config.colSplit,
+     published on :root by CVDocument); `pnpm cv:pdf` fails if it drifts from
+     the sidebar's real edge. No hairline: below the last card it read as a
+     stray separator. */
   html {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     background: linear-gradient(
       to right,
-      #ffffff 0%,
-      #ffffff 61.7%,
-      #dce2ec 61.7%,
-      #dce2ec calc(61.7% + 1.5px),
-      #fbfcfe calc(61.7% + 1.5px),
-      #fbfcfe 100%
+      #ffffff calc(var(--cv-split) * 100%),
+      #fbfcfe calc(var(--cv-split) * 100%)
     ) !important;
   }
   body {
@@ -164,10 +157,7 @@
     background: transparent !important;
   }
 
-  /* The sidebar's own bg would cover the sheet hairline where its cards are, so
-     in print the aside reveals the hairline through a transparent left edge
-     (padding-box clip keeps its tint from painting under the border). Result:
-     one consistent divider from behind the bar to the page foot. */
+  /* No divider in print: the sidebar's screen border goes transparent. */
   .cv-aside {
     border-left: 1.5px solid transparent !important;
     background-clip: padding-box !important;
