@@ -30,7 +30,7 @@ interface Props {
   image?: string;
   video?: string;
   thumbnailSlot?: React.ReactNode;
-  status?: 'in-progress';
+  status?: 'closed-beta';
   links?: readonly {
     icon: React.ReactNode;
     type: string;
@@ -142,13 +142,13 @@ export function ProjectCard({ title, href, description, dates, tags, link, image
             ))}
           </div>
         )}
-        {status === 'in-progress' && (
-          <div role='status' aria-label='Status: In Progress' className='absolute top-2 left-2 flex flex-wrap gap-2'>
+        {status === 'closed-beta' && (
+          <div role='status' aria-label='Status: Closed Beta' className='absolute top-2 left-2 flex flex-wrap gap-2'>
             <Badge
               className='flex items-center gap-1.5 text-xs bg-[var(--accent-1)] text-black hover:bg-[var(--accent-1)]/90'
               variant='default'
             >
-              In Progress
+              Closed Beta
             </Badge>
           </div>
         )}

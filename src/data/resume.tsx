@@ -1,6 +1,6 @@
 import { Icons } from '@/components/icons';
 import { encoreshotUrl } from '@/lib/encoreshot';
-import { HomeIcon, StarIcon, WrenchIcon } from 'lucide-react';
+import { HomeIcon, SearchIcon, StarIcon, WrenchIcon } from 'lucide-react';
 // NotebookIcon: re-add when the Blog nav entry below is restored
 // import { NotebookIcon } from 'lucide-react';
 import { ReactLight } from '@/components/ui/svgs/reactLight';
@@ -16,6 +16,15 @@ import { VitestIcon } from '@/components/ui/svgs/vitest';
 import { JestIcon } from '@/components/ui/svgs/jest';
 import { VercelIcon } from '@/components/ui/svgs/vercel';
 import { PlaywrightIcon } from '@/components/ui/svgs/playwright';
+import { TanstackIcon } from '@/components/ui/svgs/tanstack';
+import { ExpoIcon } from '@/components/ui/svgs/expo';
+import { TailwindIcon } from '@/components/ui/svgs/tailwind';
+import { StorybookIcon } from '@/components/ui/svgs/storybook';
+import { BunIcon } from '@/components/ui/svgs/bun';
+import { HonoIcon } from '@/components/ui/svgs/hono';
+import { PostgresqlIcon } from '@/components/ui/svgs/postgresql';
+import { PosthogIcon } from '@/components/ui/svgs/posthog';
+import { CloudflareIcon } from '@/components/ui/svgs/cloudflare';
 
 export const DATA = {
   name: 'Antwan Sherif Labib',
@@ -34,8 +43,15 @@ export const DATA = {
     { name: 'TypeScript', icon: Typescript },
     { name: 'Vue.js', icon: VueIcon },
     { name: 'Nuxt', icon: NuxtIcon },
+    { name: 'TanStack Start', icon: TanstackIcon },
+    { name: 'React Native (Expo)', icon: ExpoIcon },
+    { name: 'Tailwind CSS', icon: TailwindIcon },
+    { name: 'Storybook', icon: StorybookIcon },
     // Backend & APIs
     { name: 'Node.js', icon: Nodejs },
+    { name: 'Bun', icon: BunIcon },
+    { name: 'Hono', icon: HonoIcon },
+    { name: 'PostgreSQL', icon: PostgresqlIcon },
     { name: 'tRPC', icon: TrpcIcon },
     // State & Data
     { name: 'TanStack Query', icon: TanstackQueryIcon },
@@ -47,6 +63,10 @@ export const DATA = {
     // AI & Tooling
     { name: 'Vercel AI SDK', icon: VercelIcon },
     { name: 'MCP Servers', icon: undefined },
+    { name: 'PostHog', icon: PosthogIcon },
+    // Infra & Growth
+    { name: 'Cloudflare Workers / R2 / KV', icon: CloudflareIcon },
+    { name: 'SEO', icon: SearchIcon },
     // Architecture
     { name: 'Micro-frontends', icon: undefined },
     { name: 'Monorepos', icon: undefined },
@@ -62,7 +82,7 @@ export const DATA = {
   ],
   contact: {
     email: 'antwansherif@gmail.com',
-    tel: '+49015207282272',
+    tel: '+4915207282272',
     social: {
       GitHub: {
         name: 'GitHub',
@@ -171,10 +191,10 @@ export const DATA = {
       href: encoreshotUrl({ source: 'portfolio', medium: 'project' }),
       dates: 'Apr 2026 - Present',
       active: false,
-      status: 'in-progress',
+      status: 'closed-beta',
       description:
-        'AI-powered content curation tool for concert photographers and videographers. After a show, you have hundreds of raw photos and clips. The tool uses AI to score and curate the best 10–20 shots, then exports them in Instagram-ready formats (Stories, Reels, Posts) turning a 2 day effort into in minutes.',
-      technologies: ['AI SDK', 'AI Gateway', 'Bun', 'React', 'WebSockets', 'FFmpeg', 'TypeScript'],
+        'A concert companion for fans and the photographers in the pit. Upload a night of photos and clips, and AI picks the best shots and names the song. Keep, cut and export Instagram-ready in minutes, then share the night on public show pages. Built solo across web, iOS and Android.',
+      technologies: ['AI SDK', 'TanStack Start', 'Expo', 'Bun', 'PostHog'],
       links: [
         {
           type: 'Website',
